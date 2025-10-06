@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" style="color: white"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-item class="toggle-card">
+    <ion-label>Habilitar Edição</ion-label>
+    <ion-toggle color="success" (ionChange)="alterarEdicao()"></ion-toggle>
+  </ion-item>
+
+  <ion-list>
+    <form [formGroup]="formCadastrar" (ngSubmit)="submitForm()" novalidate>
+      <ion-item lines="none">
+        <ion-input placeholder="Nome" formControlName="nome" [disabled]="editar"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-input placeholder="Telefone" type="tel" formControlName="telefone" [disabled]="editar"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-select placeholder="Gênero" formControlName="genero" [disabled]="editar">
+          <ion-select-option value="Não Declarar">Não Declarar</ion-select-option>
+          <ion-select-option value="Feminino">Feminino</ion-select-option>
+          <ion-select-option value="Masculino">Masculino</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-input placeholder="Email" type="email" formControlName="email" [disabled]="editar"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="danger" (click)="excluir()" [disabled]="editar">
+        Excluir
+      </ion-button>
+
+      <ion-button expand="block" color="primary" (click)="salvar()" [disabled]="editar">
+        Salvar
+      </ion-button>
+    </form>
+  </ion-list>
+</ion-content>
